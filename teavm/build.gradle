@@ -6,3 +6,7 @@ dependencies {
 }
 
 sourceCompatibility = 11
+
+java {
+    withSourcesJar()
+}

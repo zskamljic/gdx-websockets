@@ -30,7 +30,7 @@ allprojects {
         buildTools = '29.0.3'
 
         appName = 'gdx-websockets'
-        gdxVersion = '1.9.10'
+        gdxVersion = '1.13.5'
         roboVMVersion = '2.3.12'
         nvVersion = '2.10'
         gdxTeaVMVersion = '1.0.0'

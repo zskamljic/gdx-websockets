@@ -9,6 +9,8 @@ import org.teavm.jso.typedarrays.ArrayBuffer;
 import org.teavm.jso.typedarrays.Int8Array;
 import org.teavm.jso.websocket.WebSocket;
 
+import java.util.List;
+
 /** Default web socket implementation for TeaVM applications. Implementation loosely based on
  * GwtWebSocket
  *
@@ -17,12 +19,12 @@ public class TeaWebSocket extends AbstractWebSocket {
 
 	protected WebSocket ws;
 
-	public TeaWebSocket(String url) {
-		super(url);
-	}
+    public TeaWebSocket(final String url, final List<String> protocols) {
+        super(url, protocols);
+    }
 
 	@Override
-	public void sendBinary(byte[] packet) throws Exception {
+	public void sendBinary(byte[] packet) {
 		final ArrayBuffer arrayBuffer = new ArrayBuffer(packet.length);
 		final Int8Array array = new Int8Array(arrayBuffer);
 		array.set(packet);
@@ -34,7 +36,7 @@ public class TeaWebSocket extends AbstractWebSocket {
 	}
 
 	@Override
-	public void sendString(String packet) throws Exception {
+	public void sendString(String packet) {
 		try {
 			ws.send(packet);
 		} catch (final Throwable exception) {
@@ -71,17 +73,11 @@ public class TeaWebSocket extends AbstractWebSocket {
 		if (ws != null) {
 			ws.close(WebSocketCloseCode.AWAY);
 		}
-		ws = new WebSocket(url);
-		ws.onOpen(event -> {
-			onOpen();
-		});
+		ws = new WebSocket(url, getProtocols().toArray(new String[0]));
+		ws.onOpen(event -> onOpen());
 		ws.setBinaryType("arraybuffer");
-		ws.onClose(event -> {
-			onClose(event.getCode(),  event.getReason());
-		});
-		ws.onError(error -> {
-			onError(error.getType(), error.toString());
-		});
+		ws.onClose(event -> onClose(event.getCode(),  event.getReason()));
+		ws.onError(error -> onError(error.getType(), error.toString()));
 		ws.onMessage(event -> {
 			if (JSString.isInstance(event.getData())) {
 				onMessage(((JSString) event.getData()).stringValue());
