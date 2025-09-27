@@ -4,3 +4,14 @@ dependencies {
   api project(":core")
   implementation "com.neovisionaries:nv-websocket-client:$nvVersion"
 }
+
+sourceCompatibility = 11
+targetCompatibility = 11
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+        }
+    }
+}
